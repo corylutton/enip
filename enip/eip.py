@@ -100,7 +100,7 @@ class EIP_Client:
 
     def register(self):
         """ Register Session """
-        cmd_data = struct.pack(">2H", EIP_VERSION, 0)
+        cmd_data = struct.pack("<2H", EIP_VERSION, 0)
         eip_frame = EIP_Frame(EIP_REGISTER_SESSION, self.session, 0, 0, 0)
         frame, payload = self._send(eip_frame, cmd_data)
 
